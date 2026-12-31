@@ -130,4 +130,89 @@ router.delete("/:id", protect, authorize("student"), async (req, res) => {
     }
 });
 
+// 4. View participants of an event (Organizer)
+router.get(
+    "/event/:eventId/participants",
+    protect,
+    authorize("organizer"),
+    async (req, res) => {
+        try {
+            const event = await Event.findOne({
+                _id: req.params.eventId,
+                organizer: req.user.id
+            });
+
+            if (!event) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Event not found or access denied."
+                });
+            }
+
+            const participants = await Registration.find({
+                event: event._id,
+                status: "registered"
+            }).populate("student", "name email");
+
+            res.json({
+                success: true,
+                totalParticipants: participants.length,
+                participants
+            });
+
+        } catch (error) {
+            res.status(500).json({
+                success: false,
+                message: error.message
+            });
+        }
+    }
+);
+
+// 5. Mark attendance (Organizer)
+router.patch(
+    "/:id/attendance",
+    protect,
+    authorize("organizer"),
+    async (req, res) => {
+        try {
+            const registration = await Registration.findById(
+                req.params.id
+            ).populate("event");
+
+            if (!registration || registration.status !== "registered") {
+                return res.status(404).json({
+                    success: false,
+                    message: "Active registration not found."
+                });
+            }
+
+            if (
+                registration.event.organizer.toString() !== req.user.id
+            ) {
+                return res.status(403).json({
+                    success: false,
+                    message: "You cannot manage this event's attendance."
+                });
+            }
+
+            registration.attendance = true;
+            await registration.save();
+
+            res.json({
+                success: true,
+                message: "Attendance marked successfully!",
+                registration
+            });
+
+        } catch (error) {
+            res.status(500).json({
+                success: false,
+                message: error.message
+            });
+        }
+    }
+);
+
+
 export default router;
