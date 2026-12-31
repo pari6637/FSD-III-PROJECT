@@ -1,3 +1,4 @@
+import eventRoutes from "./routes/eventRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import express from "express";
 import cors from "cors";
@@ -11,6 +12,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/events", eventRoutes);
 
 // Home route
 app.get("/", (req, res) => {
