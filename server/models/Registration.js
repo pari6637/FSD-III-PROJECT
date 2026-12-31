@@ -1,0 +1,47 @@
+
+import mongoose from "mongoose";
+
+const registrationSchema = new mongoose.Schema(
+    {
+        student: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+
+        event: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Event",
+            required: true
+        },
+
+        attendance: {
+            type: Boolean,
+            default: false
+        },
+
+        qrCode: {
+            type: String,
+            default: ""
+        },
+
+        status: {
+            type: String,
+            enum: ["registered", "cancelled"],
+            default: "registered"
+        }
+    },
+    {
+        timestamps: true
+    }
+);
+
+// Prevent the same student from registering for the same event twice
+registrationSchema.index(
+    { student: 1, event: 1 },
+    { unique: true }
+);
+
+const Registration = mongoose.model("Registration", registrationSchema);
+
+export default Registration;
