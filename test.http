@@ -1,0 +1,9 @@
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+    "name": "Test Student",
+    "email": "student@test.com",
+    "password": "student123",
+    "role": "student"
+}
