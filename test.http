@@ -66,5 +66,5 @@ Content-Type: application/json
 
 {
     "email": "admin@eventsphere.com",
-    "password": "5678980",
+    "password": "5678980"
 }

@@ -1,3 +1,4 @@
+
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import connectDB from "./config/db.js";
@@ -5,35 +6,45 @@ import User from "./models/User.js";
 
 dotenv.config();
 
-const createAdmin = async () => {
+const resetAdmin = async () => {
     try {
         await connectDB();
 
-        const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+        const name = process.env.ADMIN_NAME;
+        const email = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+        const password = process.env.ADMIN_PASSWORD;
 
-        if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-            throw new Error("Admin details missing in .env file.");
+        // Check admin details
+        if (!name || !email || !password) {
+            throw new Error("Admin details missing in .env file");
         }
 
-        const existingAdmin = await User.findOne({
-            email: ADMIN_EMAIL.toLowerCase()
-        });
-
-        if (existingAdmin) {
-            console.log("Admin account already exists.");
-            process.exit(0);
+        if (password.length < 6) {
+            throw new Error("Admin password must be at least 6 characters");
         }
 
-        const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
+        // Hash the password
+        const hashedPassword = await bcrypt.hash(password, 10);
 
-        await User.create({
-            name: ADMIN_NAME,
-            email: ADMIN_EMAIL,
-            password: hashedPassword,
-            role: "admin"
-        });
+        // Create admin or update existing admin
+        await User.findOneAndUpdate(
+            { email: email },
+            {
+                name: name,
+                email: email,
+                password: hashedPassword,
+                role: "admin"
+            },
+            {
+                upsert: true,
+                new: true,
+                runValidators: true,
+                setDefaultsOnInsert: true
+            }
+        );
 
-        console.log("Admin account created successfully!");
+        console.log("Admin account created/reset successfully!");
+
         process.exit(0);
 
     } catch (error) {
@@ -42,4 +53,4 @@ const createAdmin = async () => {
     }
 };
 
-createAdmin();
+resetAdmin();
