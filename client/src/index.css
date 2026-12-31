@@ -692,3 +692,39 @@ input, select {
     }
 }
 
+.participants-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.participant-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.participant-card h3 {
+    margin: 0 0 6px;
+    color: #172554;
+}
+
+.participant-card p {
+    margin: 4px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .participant-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
