@@ -17,3 +17,15 @@ Content-Type: application/json
     "email": "student@test.com",
     "password": "student123"
 }
+
+###
+
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+    "name": "Test Organizer",
+    "email": "organizer@test.com",
+    "password": "organizer123",
+    "role": "organizer"
+}
