@@ -18,13 +18,13 @@ app.get("/", (req, res) => {
 
 // Health check route
 app.get("/api/health", (req, res) => {
-    res.json({
+    res.status(200).json({
         success: true,
         message: "EventSphere API is running successfully!"
     });
 });
 
-// Connect database and start server
+// Start server after database connection
 const startServer = async () => {
     await connectDB();
 
