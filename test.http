@@ -60,3 +60,11 @@ Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMzY3ZGUzMWQwMzE4M
 
 ### 6. GET ALL APPROVED EVENTS
 GET http://localhost:5000/api/events
+### ADMIN LOGIN
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@eventsphere.com",
+    "password": "5678980",
+}
