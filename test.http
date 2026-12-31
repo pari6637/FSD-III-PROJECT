@@ -1,3 +1,5 @@
+
+### 1. STUDENT SIGNUP
 POST http://localhost:5000/api/auth/signup
 Content-Type: application/json
 
@@ -8,8 +10,7 @@ Content-Type: application/json
     "role": "student"
 }
 
-###
-
+### 2. STUDENT LOGIN
 POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
@@ -18,8 +19,7 @@ Content-Type: application/json
     "password": "student123"
 }
 
-###
-
+### 3. ORGANIZER SIGNUP
 POST http://localhost:5000/api/auth/signup
 Content-Type: application/json
 
@@ -29,3 +29,34 @@ Content-Type: application/json
     "password": "organizer123",
     "role": "organizer"
 }
+
+### 4. ORGANIZER LOGIN
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "organizer@test.com",
+    "password": "organizer123"
+}
+
+### 5. CREATE EVENT
+# First, copy the token from the ORGANIZER LOGIN response.
+# Replace PASTE_ORGANIZER_TOKEN_HERE with that token.
+
+POST http://localhost:5000/api/events
+Content-Type: application/json
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMzY3ZGUzMWQwMzE4MmIyODIwNjVhNiIsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTg3MzM2MzgsImV4cCI6MTc5OTMzODQzOH0.q1ScTCXaXkuNOCO1O0CMbJYsn51luGeiT7DuvtaGyYk
+
+{
+    "title": "Tech Fest 2027",
+    "description": "A college technical fest featuring coding competitions, workshops and exciting activities.",
+    "category": "Technical",
+    "date": "2027-02-15",
+    "time": "10:00 AM",
+    "venue": "College Auditorium",
+    "capacity": 200,
+    "image": ""
+}
+
+### 6. GET ALL APPROVED EVENTS
+GET http://localhost:5000/api/events
