@@ -68,3 +68,11 @@ Content-Type: application/json
     "email": "admin@eventsphere.com",
     "password": "5678980"
 }
+### ADMIN LOGIN
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@eventsphere.com",
+    "password": "5678980"
+}
