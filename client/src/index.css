@@ -1974,4 +1974,530 @@ input, select {
     }
 }
 
+/* =========================================
+   EVENTSPHERE - PREMIUM DASHBOARD DESIGN
+========================================= */
+
+.dashboard-page {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 80vh;
+    margin: auto;
+    padding: 55px 7%;
+    background: transparent;
+    color: #172b45;
+}
+
+.dashboard-header {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+    padding: 38px 42px;
+    border-radius: 22px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.24), transparent 30%),
+        linear-gradient(120deg, #102340, #164b60);
+    box-shadow: 0 15px 35px rgba(15, 35, 64, 0.13);
+}
+
+.dashboard-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 850;
+    letter-spacing: -1.5px;
+}
+
+.dashboard-header p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #c8e4e8;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Dashboard cards */
+
+.dashboard-card {
+    margin-bottom: 28px;
+    padding: 30px;
+    border: 1px solid #e8eef3;
+    border-radius: 19px;
+    background: #ffffff;
+    box-shadow: 0 7px 25px rgba(15, 23, 42, 0.045);
+    transition: box-shadow 0.25s ease;
+}
+
+.dashboard-card h2 {
+    margin: 0 0 18px;
+    color: #142c50;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Student dashboard */
+
+.dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(120deg, #12304e, #0f766e);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.dashboard-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.2);
+}
+
+/* Organizer event form */
+
+.event-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px;
+    margin-top: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0d9488;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.09);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.register-btn,
+.refresh-btn,
+.approve-btn,
+.reject-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.register-btn {
+    color: white;
+    background: linear-gradient(120deg, #12304e, #0f766e);
+}
+
+.register-btn:hover,
+.approve-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(15, 118, 110, 0.18);
+}
+
+.refresh-btn {
+    color: #0f766e;
+    background: #e6fffa;
+}
+
+.refresh-btn:hover {
+    background: #ccfbf1;
+}
+
+.approve-btn {
+    color: white;
+    background: #0f987b;
+}
+
+.reject-btn {
+    color: #b42332;
+    background: #fff0f1;
+}
+
+.reject-btn:hover {
+    background: #ffe0e3;
+    transform: translateY(-2px);
+}
+
+/* Event cards */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.event-card {
+    overflow: hidden;
+    border: 1px solid #e5edf3;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 17px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+}
+
+.event-content {
+    padding: 22px;
+}
+
+.event-content h3 {
+    margin: 0 0 12px;
+    color: #142c50;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.event-content p {
+    margin: 9px 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.event-content strong {
+    color: #334155;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 17px 0;
+}
+
+/* Participants */
+
+.participants-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.participant-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 19px 21px;
+    border: 1px solid #e8eef3;
+    border-radius: 13px;
+    background: #fbfdff;
+}
+
+.participant-card h3 {
+    margin: 0 0 5px;
+    color: #142c50;
+    font-size: 16px;
+}
+
+.participant-card p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+/* Admin tabs */
+
+.admin-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 12px;
+    border: 1px solid #e7edf3;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 5px 17px rgba(15, 23, 42, 0.035);
+}
+
+.admin-tabs button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-tabs button:hover {
+    background: #f0fdfa;
+    color: #0f766e;
+}
+
+.admin-tabs button.active {
+    color: white;
+    background: linear-gradient(120deg, #12304e, #0f766e);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+}
+
+.admin-tabs button.refresh-btn {
+    margin-left: auto;
+    color: #0f766e;
+    background: #e6fffa;
+}
+
+/* Admin statistics */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 28px;
+}
+
+.admin-stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid #e6edf3;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
+    transition: all 0.25s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(15, 23, 42, 0.09);
+}
+
+.admin-stat-card::after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    top: -30px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(45, 212, 191, 0.09);
+}
+
+.admin-stat-card span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-stat-card h2 {
+    margin: 13px 0 5px;
+    color: #12304e;
+    font-size: 35px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.admin-stat-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Users table */
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid #e8eef3;
+    border-radius: 12px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th {
+    padding: 16px;
+    color: #475569;
+    background: #f1f7f8;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.users-table td {
+    padding: 16px;
+    border-top: 1px solid #edf1f5;
+    color: #475569;
+    font-size: 13px;
+}
+
+.users-table tr:hover td {
+    background: #f8fcfc;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.role-badge.student {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.role-badge.organizer {
+    color: #7c3aed;
+    background: #f3e8ff;
+}
+
+.role-badge.admin {
+    color: #0f766e;
+    background: #ccfbf1;
+}
+
+/* Feedback messages */
+
+.success-message,
+.error-message {
+    padding: 13px 17px;
+    margin: 15px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.success-message {
+    color: #08745b;
+    background: #e8fbf3;
+    border: 1px solid #c4f0dc;
+}
+
+.error-message {
+    color: #b42332;
+    background: #fff0f1;
+    border: 1px solid #ffd5d9;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1000px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        padding: 30px 5%;
+    }
+
+    .dashboard-header {
+        padding: 28px 23px;
+    }
+
+    .dashboard-card {
+        padding: 21px;
+    }
+
+    .event-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .admin-tabs button.refresh-btn {
+        margin-left: 0;
+    }
+
+    .participant-card {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 450px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-tabs {
+        align-items: stretch;
+    }
+
+    .admin-tabs button {
+        flex: 1 1 40%;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
