@@ -129,8 +129,11 @@ EventSphere uses MongoDB Atlas to store user accounts, event details, and event 
 
 ## Deployment
 
-- Frontend: To be updated
-- Backend: To be updated
+- Frontend: https://eventsphere-fawn.vercel.app/
+- Backend: https://eventsphere-backend.onrender.com
+
+The frontend is deployed on Vercel and the backend is hosted on Render.
+MongoDB Atlas is used for database management.
 
 ## Author
 
