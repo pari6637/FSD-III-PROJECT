@@ -3,19 +3,22 @@ import { useEffect, useState } from "react";
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
+const emptyForm = {
+    title: "",
+    description: "",
+    category: "Technical",
+    date: "",
+    time: "",
+    venue: "",
+    capacity: "",
+    image: ""
+};
+
 const Dashboard = () => {
     const { user } = useAuth();
 
-    const [form, setForm] = useState({
-        title: "",
-        description: "",
-        category: "Technical",
-        date: "",
-        time: "",
-        venue: "",
-        capacity: "",
-        image: ""
-    });
+    const [form, setForm] = useState(emptyForm);
+    const [editingId, setEditingId] = useState(null);
 
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
@@ -26,23 +29,20 @@ const Dashboard = () => {
     const [participants, setParticipants] = useState([]);
     const [participantLoading, setParticipantLoading] = useState(false);
 
-    // Admin states
     const [allEvents, setAllEvents] = useState([]);
     const [allUsers, setAllUsers] = useState([]);
     const [adminLoading, setAdminLoading] = useState(false);
     const [activeTab, setActiveTab] = useState("overview");
 
-    // Organizer: Fetch own events
     const fetchMyEvents = async () => {
         try {
             const response = await API.get("/events/my");
             setMyEvents(response.data.events || []);
         } catch (err) {
-            setError(err.response?.data?.message || "Unable to load your events.");
+            setError(err.response?.data?.message || "Unable to load events.");
         }
     };
 
-    // Admin: Fetch pending events
     const fetchPendingEvents = async () => {
         try {
             const response = await API.get("/admin/events/pending");
@@ -52,7 +52,6 @@ const Dashboard = () => {
         }
     };
 
-    // Admin: Fetch all events and users
     const fetchAdminData = async () => {
         setAdminLoading(true);
         setError("");
@@ -69,23 +68,15 @@ const Dashboard = () => {
             setAllUsers(usersResponse.data.users || []);
             setPendingEvents(pendingResponse.data.events || []);
         } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to load admin dashboard data."
-            );
+            setError(err.response?.data?.message || "Unable to load admin data.");
         } finally {
             setAdminLoading(false);
         }
     };
 
     useEffect(() => {
-        if (user?.role === "organizer") {
-            fetchMyEvents();
-        }
-
-        if (user?.role === "admin") {
-            fetchAdminData();
-        }
+        if (user?.role === "organizer") fetchMyEvents();
+        if (user?.role === "admin") fetchAdminData();
     }, [user]);
 
     const handleChange = (e) => {
@@ -95,38 +86,99 @@ const Dashboard = () => {
         });
     };
 
-    // Organizer: Create event
+    // Create or update event
     const handleCreateEvent = async (e) => {
         e.preventDefault();
         setMessage("");
         setError("");
 
         try {
-            await API.post("/events", {
+            const eventData = {
                 ...form,
                 capacity: Number(form.capacity)
-            });
+            };
 
-            setMessage("Event created successfully! Waiting for admin approval.");
+            if (editingId) {
+                await API.put(`/events/${editingId}`, eventData);
+                setMessage("Event updated successfully!");
+            } else {
+                await API.post("/events", eventData);
+                setMessage("Event created successfully! Waiting for admin approval.");
+            }
 
-            setForm({
-                title: "",
-                description: "",
-                category: "Technical",
-                date: "",
-                time: "",
-                venue: "",
-                capacity: "",
-                image: ""
-            });
-
-            fetchMyEvents();
+            setForm(emptyForm);
+            setEditingId(null);
+            await fetchMyEvents();
         } catch (err) {
-            setError(err.response?.data?.message || "Unable to create event.");
+            setError(err.response?.data?.message || "Unable to save event.");
         }
     };
 
-    // Admin: Approve or reject event
+    // Load event details into the form
+    const handleEditEvent = (event) => {
+        setEditingId(event._id);
+
+        setForm({
+            title: event.title || "",
+            description: event.description || "",
+            category: event.category || "Technical",
+            date: event.date ? new Date(event.date).toISOString().split("T")[0] : "",
+            time: event.time || "",
+            venue: event.venue || "",
+            capacity: event.capacity || "",
+            image: event.image || ""
+        });
+
+        setMessage("");
+        setError("");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    };
+
+    // Delete event
+    const handleDeleteEvent = async (eventId) => {
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this event? This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        setMessage("");
+        setError("");
+
+        try {
+            await API.delete(`/events/${eventId}`);
+
+            setMyEvents((previous) =>
+                previous.filter((event) => event._id !== eventId)
+            );
+
+            if (selectedEvent === eventId) {
+                setSelectedEvent("");
+                setParticipants([]);
+            }
+
+            if (editingId === eventId) {
+                setEditingId(null);
+                setForm(emptyForm);
+            }
+
+            setMessage("Event deleted successfully!");
+        } catch (err) {
+            setError(err.response?.data?.message || "Unable to delete event.");
+        }
+    };
+
+    const cancelEditing = () => {
+        setEditingId(null);
+        setForm(emptyForm);
+        setMessage("");
+        setError("");
+    };
+
     const handleApproval = async (eventId, action) => {
         setMessage("");
         setError("");
@@ -140,13 +192,12 @@ const Dashboard = () => {
                     : "Event rejected successfully!"
             );
 
-            fetchAdminData();
+            await fetchAdminData();
         } catch (err) {
             setError(err.response?.data?.message || "Unable to update event.");
         }
     };
 
-    // Organizer: Fetch participants
     const fetchParticipants = async (eventId) => {
         setSelectedEvent(eventId);
         setParticipantLoading(true);
@@ -166,7 +217,6 @@ const Dashboard = () => {
         }
     };
 
-    // Organizer: Mark attendance
     const markAttendance = async (registrationId) => {
         try {
             await API.patch(`/registrations/${registrationId}/attendance`);
@@ -185,7 +235,7 @@ const Dashboard = () => {
         }
     };
 
-    // Student Dashboard
+    // STUDENT DASHBOARD
     if (user?.role === "student") {
         return (
             <div className="dashboard-page">
@@ -203,7 +253,7 @@ const Dashboard = () => {
         );
     }
 
-    // Organizer Dashboard
+    // ORGANIZER DASHBOARD
     if (user?.role === "organizer") {
         return (
             <div className="dashboard-page">
@@ -216,19 +266,29 @@ const Dashboard = () => {
                 {error && <p className="error-message">{error}</p>}
 
                 <div className="dashboard-card">
-                    <h2>Create a New Event</h2>
+                    <h2>{editingId ? "Edit Event" : "Create a New Event"}</h2>
 
                     <form className="event-form" onSubmit={handleCreateEvent}>
                         <div className="form-group full-width">
                             <label>Event Title</label>
-                            <input name="title" value={form.title}
-                                onChange={handleChange} placeholder="Enter event title" required />
+                            <input
+                                name="title"
+                                value={form.title}
+                                onChange={handleChange}
+                                placeholder="Enter event title"
+                                required
+                            />
                         </div>
 
                         <div className="form-group full-width">
                             <label>Description</label>
-                            <textarea name="description" value={form.description}
-                                onChange={handleChange} placeholder="Describe your event" required />
+                            <textarea
+                                name="description"
+                                value={form.description}
+                                onChange={handleChange}
+                                placeholder="Describe your event"
+                                required
+                            />
                         </div>
 
                         <div className="form-group">
@@ -244,39 +304,74 @@ const Dashboard = () => {
 
                         <div className="form-group">
                             <label>Date</label>
-                            <input type="date" name="date" value={form.date}
-                                onChange={handleChange} required />
+                            <input
+                                type="date"
+                                name="date"
+                                value={form.date}
+                                onChange={handleChange}
+                                required
+                            />
                         </div>
 
                         <div className="form-group">
                             <label>Time</label>
-                            <input type="time" name="time" value={form.time}
-                                onChange={handleChange} required />
+                            <input
+                                type="time"
+                                name="time"
+                                value={form.time}
+                                onChange={handleChange}
+                                required
+                            />
                         </div>
 
                         <div className="form-group">
                             <label>Capacity</label>
-                            <input type="number" name="capacity" value={form.capacity}
-                                onChange={handleChange} min="1"
-                                placeholder="Number of seats" required />
+                            <input
+                                type="number"
+                                name="capacity"
+                                value={form.capacity}
+                                onChange={handleChange}
+                                min="1"
+                                placeholder="Number of seats"
+                                required
+                            />
                         </div>
 
                         <div className="form-group full-width">
                             <label>Venue</label>
-                            <input name="venue" value={form.venue}
-                                onChange={handleChange} placeholder="Enter event venue" required />
+                            <input
+                                name="venue"
+                                value={form.venue}
+                                onChange={handleChange}
+                                placeholder="Enter event venue"
+                                required
+                            />
                         </div>
 
                         <div className="form-group full-width">
                             <label>Event Image URL (Optional)</label>
-                            <input name="image" value={form.image}
-                                onChange={handleChange} placeholder="Paste image URL" />
+                            <input
+                                name="image"
+                                value={form.image}
+                                onChange={handleChange}
+                                placeholder="Paste image URL"
+                            />
                         </div>
 
                         <div className="form-actions full-width">
                             <button type="submit" className="register-btn">
-                                Create Event
+                                {editingId ? "Save Changes" : "Create Event"}
                             </button>
+
+                            {editingId && (
+                                <button
+                                    type="button"
+                                    className="refresh-btn"
+                                    onClick={cancelEditing}
+                                >
+                                    Cancel Editing
+                                </button>
+                            )}
                         </div>
                     </form>
                 </div>
@@ -284,7 +379,9 @@ const Dashboard = () => {
                 <div className="dashboard-card">
                     <div className="section-heading">
                         <h2>My Events</h2>
-                        <button onClick={fetchMyEvents} className="refresh-btn">Refresh</button>
+                        <button onClick={fetchMyEvents} className="refresh-btn">
+                            Refresh
+                        </button>
                     </div>
 
                     {myEvents.length === 0 ? (
@@ -296,13 +393,35 @@ const Dashboard = () => {
                                     <div className="event-content">
                                         <h3>{event.title}</h3>
                                         <p>{event.description}</p>
-                                        <p><strong>Date:</strong> {new Date(event.date).toLocaleDateString()}</p>
+                                        <p>
+                                            <strong>Date:</strong>{" "}
+                                            {new Date(event.date).toLocaleDateString()}
+                                        </p>
                                         <p><strong>Venue:</strong> {event.venue}</p>
+                                        <p><strong>Capacity:</strong> {event.capacity}</p>
                                         <p><strong>Status:</strong> {event.status}</p>
 
+                                        <div className="admin-actions">
+                                            <button
+                                                className="refresh-btn"
+                                                onClick={() => handleEditEvent(event)}
+                                            >
+                                                Edit Event
+                                            </button>
+
+                                            <button
+                                                className="reject-btn"
+                                                onClick={() => handleDeleteEvent(event._id)}
+                                            >
+                                                Delete Event
+                                            </button>
+                                        </div>
+
                                         {event.status === "approved" && (
-                                            <button className="register-btn"
-                                                onClick={() => fetchParticipants(event._id)}>
+                                            <button
+                                                className="register-btn"
+                                                onClick={() => fetchParticipants(event._id)}
+                                            >
                                                 View Participants
                                             </button>
                                         )}
@@ -317,8 +436,10 @@ const Dashboard = () => {
                     <div className="dashboard-card">
                         <div className="section-heading">
                             <h2>Registered Participants</h2>
-                            <button className="refresh-btn"
-                                onClick={() => fetchParticipants(selectedEvent)}>
+                            <button
+                                className="refresh-btn"
+                                onClick={() => fetchParticipants(selectedEvent)}
+                            >
                                 Refresh
                             </button>
                         </div>
@@ -345,8 +466,10 @@ const Dashboard = () => {
                                         {participant.attendance ? (
                                             <span className="success-message">Present</span>
                                         ) : (
-                                            <button className="approve-btn"
-                                                onClick={() => markAttendance(participant._id)}>
+                                            <button
+                                                className="approve-btn"
+                                                onClick={() => markAttendance(participant._id)}
+                                            >
                                                 Mark Present
                                             </button>
                                         )}
@@ -360,7 +483,7 @@ const Dashboard = () => {
         );
     }
 
-    // Admin Dashboard
+    // ADMIN DASHBOARD
     if (user?.role === "admin") {
         const approvedCount = allEvents.filter(
             (event) => event.status === "approved"
@@ -389,29 +512,17 @@ const Dashboard = () => {
                 {error && <p className="error-message">{error}</p>}
 
                 <div className="admin-tabs">
-                    <button
-                        className={activeTab === "overview" ? "active" : ""}
-                        onClick={() => setActiveTab("overview")}>
-                        Overview
-                    </button>
+                    <button className={activeTab === "overview" ? "active" : ""}
+                        onClick={() => setActiveTab("overview")}>Overview</button>
 
-                    <button
-                        className={activeTab === "events" ? "active" : ""}
-                        onClick={() => setActiveTab("events")}>
-                        All Events
-                    </button>
+                    <button className={activeTab === "events" ? "active" : ""}
+                        onClick={() => setActiveTab("events")}>All Events</button>
 
-                    <button
-                        className={activeTab === "pending" ? "active" : ""}
-                        onClick={() => setActiveTab("pending")}>
-                        Pending Approvals
-                    </button>
+                    <button className={activeTab === "pending" ? "active" : ""}
+                        onClick={() => setActiveTab("pending")}>Pending Approvals</button>
 
-                    <button
-                        className={activeTab === "users" ? "active" : ""}
-                        onClick={() => setActiveTab("users")}>
-                        Manage Users
-                    </button>
+                    <button className={activeTab === "users" ? "active" : ""}
+                        onClick={() => setActiveTab("users")}>Manage Users</button>
 
                     <button className="refresh-btn" onClick={fetchAdminData}>
                         Refresh Data
@@ -570,7 +681,6 @@ const Dashboard = () => {
                                                     <th>Role</th>
                                                 </tr>
                                             </thead>
-
                                             <tbody>
                                                 {allUsers.map((person) => (
                                                     <tr key={person._id}>
