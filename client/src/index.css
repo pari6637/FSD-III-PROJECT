@@ -1527,3 +1527,273 @@ input, select {
     }
 }
 
+/* =====================================
+   EVENTSPHERE - PREMIUM VISUAL REFINEMENT
+===================================== */
+
+/* Overall background */
+.modern-home {
+    background:
+        radial-gradient(circle at 5% 35%, #eaf5f7 0, transparent 30%),
+        #f7f9fc;
+}
+
+/* Hero refinement */
+.modern-hero {
+    min-height: 520px;
+    padding: 95px 8%;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(45, 212, 191, 0.22), transparent 28%),
+        linear-gradient(115deg, #0b1733 0%, #142c50 58%, #075e70 100%);
+}
+
+.modern-hero h1 {
+    font-size: clamp(46px, 6.5vw, 76px);
+    font-weight: 850;
+    letter-spacing: -3px;
+    line-height: 1.04;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.modern-hero h1 span {
+    background: linear-gradient(90deg, #70ead8, #b5fff1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-tag {
+    padding: 10px 15px;
+    border: 1px solid rgba(142, 232, 220, 0.25);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 30px;
+}
+
+.modern-search {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.modern-search:focus-within {
+    box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.2),
+                0 15px 35px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.hero-decoration {
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 70px rgba(45, 212, 191, 0.08);
+}
+
+.decoration-circle {
+    width: 165px;
+    height: 165px;
+    background: linear-gradient(145deg, rgba(45, 212, 191, 0.22), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 0 50px rgba(45, 212, 191, 0.15);
+}
+
+.decoration-card {
+    border: 1px solid #edf3f8;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
+}
+
+.decoration-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Section heading */
+.modern-events-section {
+    padding-top: 90px;
+    padding-bottom: 85px;
+}
+
+.modern-section-heading h2 {
+    font-size: clamp(34px, 4vw, 44px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #ccfbf1;
+    border-radius: 30px;
+}
+
+/* Category filters */
+.category-filter {
+    padding: 11px 21px;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
+    transition: all 0.25s ease;
+}
+
+.category-filter:hover {
+    background: #e0f2f1;
+    color: #0f766e;
+    border-color: #99f6e4;
+    transform: translateY(-2px);
+}
+
+.category-filter.active {
+    background: linear-gradient(120deg, #12304e, #0f766e);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 6px 15px rgba(15, 118, 110, 0.2);
+}
+
+/* Event cards */
+.modern-events-grid {
+    gap: 30px;
+}
+
+.modern-event-card {
+    border-radius: 20px;
+    border: 1px solid #e7edf3;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modern-event-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
+}
+
+.modern-event-image {
+    height: 215px;
+}
+
+.modern-event-image img {
+    filter: saturate(1.08);
+}
+
+.modern-event-category {
+    padding: 8px 14px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modern-event-content {
+    padding: 25px;
+}
+
+.modern-event-content h3 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.modern-event-description {
+    color: #718096;
+    line-height: 1.75;
+}
+
+.modern-event-details {
+    gap: 14px;
+}
+
+.modern-event-details div {
+    font-size: 13px;
+}
+
+.modern-event-details svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Buttons */
+.modern-register-btn {
+    padding: 12px 17px;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #0f766e, #0d9488);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.17);
+    transition: all 0.25s ease;
+}
+
+.modern-register-btn:hover {
+    background: linear-gradient(120deg, #115e59, #0f766e);
+    box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+    transform: translateY(-3px);
+}
+
+.modern-refresh-btn {
+    border-radius: 11px;
+    transition: all 0.2s ease;
+}
+
+.modern-refresh-btn:hover {
+    background: #ecfdf5;
+    transform: translateY(-2px);
+}
+
+/* Status */
+.event-status {
+    padding: 7px 10px;
+    background: #ecfdf5;
+    border-radius: 20px;
+}
+
+/* Bottom banner */
+.modern-bottom-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 45px 50px;
+    box-shadow: 0 15px 35px rgba(15, 118, 110, 0.13);
+}
+
+.modern-bottom-banner::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 10%;
+    top: -130px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.025),
+                0 0 0 50px rgba(255, 255, 255, 0.02);
+}
+
+.modern-bottom-banner > svg {
+    position: relative;
+    z-index: 1;
+}
+
+/* Footer */
+.modern-home-footer {
+    background: #ffffff;
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+/* Accessibility */
+.modern-home button:focus-visible {
+    outline: 3px solid #2dd4bf;
+    outline-offset: 3px;
+}
+
+/* Mobile refinements */
+@media (max-width: 750px) {
+    .modern-hero {
+        min-height: 470px;
+        padding: 70px 7%;
+    }
+
+    .modern-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .modern-event-image {
+        height: 210px;
+    }
+
+    .modern-bottom-banner {
+        padding: 32px 25px;
+    }
+}
+
+
