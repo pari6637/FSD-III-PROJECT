@@ -1,26 +1,53 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+    Search,
+    CalendarDays,
+    Clock,
+    MapPin,
+    Users,
+    ArrowRight,
+    Sparkles,
+    RefreshCw
+} from "lucide-react";
+
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
-import EventCard from "../components/EventCard";
+
+const categories = [
+    "All",
+    "Technical",
+    "Cultural",
+    "Sports",
+    "Workshop",
+    "Other"
+];
 
 const Home = () => {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
+    const [category, setCategory] = useState("All");
     const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
+    const [registeringId, setRegisteringId] = useState(null);
 
     const { user } = useAuth();
     const navigate = useNavigate();
 
-    // Fetch approved events
     const fetchEvents = async () => {
+        setLoading(true);
+        setError("");
+
         try {
             const response = await API.get("/events");
-            setEvents(response.data.events || response.data);
-        } catch (error) {
-            setMessage("Unable to load events. Please try again.");
+            setEvents(response.data.events || response.data || []);
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Unable to load events. Please try again."
+            );
         } finally {
             setLoading(false);
         }
@@ -30,74 +57,308 @@ const Home = () => {
         fetchEvents();
     }, []);
 
-    // Register for an event
     const handleRegister = async (eventId) => {
         if (!user) {
             navigate("/login");
             return;
         }
 
-        try {
-            const response = await API.post("/registrations", {
-                eventId
-            });
+        if (user.role !== "student") {
+            setMessage("Only student accounts can register for events.");
+            return;
+        }
 
-            alert(response.data.message);
-        } catch (error) {
-            alert(
-                error.response?.data?.message ||
-                "Registration failed."
+        setRegisteringId(eventId);
+        setMessage("");
+        setError("");
+
+        try {
+            const response = await API.post("/registrations", { eventId });
+            setMessage(
+                response.data.message || "You have registered successfully!"
             );
+        } catch (err) {
+            setError(
+                err.response?.data?.message || "Registration failed."
+            );
+        } finally {
+            setRegisteringId(null);
         }
     };
 
-    // Search events
-    const filteredEvents = events.filter((event) =>
-        `${event.title} ${event.category} ${event.venue}`
-            .toLowerCase()
-            .includes(search.toLowerCase())
-    );
+    const filteredEvents = useMemo(() => {
+        const now = new Date();
+
+        return events
+            .filter((event) => {
+                const eventDate = new Date(event.date);
+                const isUpcoming =
+                    !Number.isNaN(eventDate.getTime()) &&
+                    eventDate >= new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+                const matchesSearch =
+                    `${event.title} ${event.category} ${event.venue} ${event.description}`
+                        .toLowerCase()
+                        .includes(search.toLowerCase());
+
+                const matchesCategory =
+                    category === "All" ||
+                    event.category?.toLowerCase() === category.toLowerCase();
+
+                return isUpcoming && matchesSearch && matchesCategory;
+            })
+            .sort((a, b) => new Date(a.date) - new Date(b.date));
+    }, [events, search, category]);
 
     return (
-        <div className="home-page">
-            <section className="hero">
-                <h1>Discover Events at Your Campus</h1>
+        <div className="modern-home">
 
-                <p>
-                    Explore exciting events, connect with people
-                    and make unforgettable college memories.
-                </p>
+            {/* HERO SECTION */}
+            <section className="modern-hero">
+                <div className="hero-glow hero-glow-one"></div>
+                <div className="hero-glow hero-glow-two"></div>
 
-                <input
-                    type="text"
-                    placeholder="Search events by name, category or venue..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+                <div className="modern-hero-content">
+                    <div className="hero-tag">
+                        <Sparkles size={15} />
+                        YOUR CAMPUS. YOUR EXPERIENCES.
+                    </div>
+
+                    <h1>
+                        Discover Events.
+                        <br />
+                        <span>Make Memories.</span>
+                    </h1>
+
+                    <p>
+                        From exciting tech fests to cultural celebrations,
+                        find the events that bring your campus to life.
+                    </p>
+
+                    <div className="modern-search">
+                        <Search size={21} />
+                        <input
+                            type="text"
+                            placeholder="Search events, categories or venues..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                        {search && (
+                            <button onClick={() => setSearch("")}>
+                                Clear
+                            </button>
+                        )}
+                    </div>
+
+                    <div className="hero-bottom-text">
+                        <span><span className="hero-dot"></span> Explore campus life</span>
+                        <span>Discover something exciting today</span>
+                    </div>
+                </div>
+
+                <div className="hero-decoration">
+                    <div className="decoration-card decoration-card-one">
+                        <CalendarDays size={24} />
+                        <span>New experiences</span>
+                    </div>
+                    <div className="decoration-card decoration-card-two">
+                        <Users size={24} />
+                        <span>Meet your community</span>
+                    </div>
+                    <div className="decoration-circle">
+                        <Sparkles size={42} />
+                    </div>
+                </div>
             </section>
 
-            <section className="events-section">
-                <h2>Upcoming Events</h2>
+            {/* EVENTS SECTION */}
+            <section className="modern-events-section">
+                <div className="modern-section-heading">
+                    <div>
+                        <span className="section-eyebrow">WHAT'S HAPPENING</span>
+                        <h2>Explore Events<span>.</span></h2>
+                        <p>Find your next favourite campus experience.</p>
+                    </div>
 
+                    <button
+                        className="modern-refresh-btn"
+                        onClick={fetchEvents}
+                        disabled={loading}
+                    >
+                        <RefreshCw size={16} />
+                        Refresh
+                    </button>
+                </div>
+
+                {/* CATEGORY FILTERS */}
+                <div className="category-filters">
+                    {categories.map((item) => (
+                        <button
+                            key={item}
+                            className={category === item ? "category-filter active" : "category-filter"}
+                            onClick={() => setCategory(item)}
+                        >
+                            {item}
+                        </button>
+                    ))}
+                </div>
+
+                {message && (
+                    <div className="modern-feedback success-feedback">
+                        {message}
+                    </div>
+                )}
+
+                {error && (
+                    <div className="modern-feedback error-feedback">
+                        {error}
+                    </div>
+                )}
+
+                {/* EVENT COUNT */}
+                {!loading && !error && (
+                    <div className="event-results-count">
+                        Showing <strong>{filteredEvents.length}</strong> upcoming
+                        {filteredEvents.length === 1 ? " event" : " events"}
+                    </div>
+                )}
+
+                {/* LOADING */}
                 {loading ? (
-                    <p>Loading events...</p>
-                ) : message ? (
-                    <p>{message}</p>
+                    <div className="modern-empty-state">
+                        <div className="loading-spinner"></div>
+                        <h3>Finding exciting events...</h3>
+                        <p>Just a moment while we load your campus events.</p>
+                    </div>
+                ) : error && events.length === 0 ? (
+                    <div className="modern-empty-state">
+                        <h3>Something went wrong</h3>
+                        <p>{error}</p>
+                        <button className="modern-primary-btn" onClick={fetchEvents}>
+                            Try Again <ArrowRight size={17} />
+                        </button>
+                    </div>
                 ) : filteredEvents.length === 0 ? (
-                    <p>No events found.</p>
+                    <div className="modern-empty-state">
+                        <div className="empty-state-icon">
+                            <CalendarDays size={32} />
+                        </div>
+                        <h3>No events found</h3>
+                        <p>
+                            Try another search or category to discover more events.
+                        </p>
+                        <button
+                            className="modern-primary-btn"
+                            onClick={() => {
+                                setSearch("");
+                                setCategory("All");
+                            }}
+                        >
+                            Clear Filters <ArrowRight size={17} />
+                        </button>
+                    </div>
                 ) : (
-                    <div className="events-grid">
+                    <div className="modern-events-grid">
                         {filteredEvents.map((event) => (
-                            <EventCard
-                                key={event._id}
-                                event={event}
-                                user={user}
-                                onRegister={handleRegister}
-                            />
+                            <article className="modern-event-card" key={event._id}>
+                                <div className="modern-event-image">
+                                    {event.image ? (
+                                        <img src={event.image} alt={event.title} />
+                                    ) : (
+                                        <div className="modern-event-placeholder">
+                                            <CalendarDays size={42} />
+                                            <span>EVENTSPHERE</span>
+                                        </div>
+                                    )}
+
+                                    <span className="modern-event-category">
+                                        {event.category || "Campus Event"}
+                                    </span>
+                                </div>
+
+                                <div className="modern-event-content">
+                                    <h3>{event.title}</h3>
+
+                                    <p className="modern-event-description">
+                                        {event.description}
+                                    </p>
+
+                                    <div className="modern-event-details">
+                                        <div>
+                                            <CalendarDays size={16} />
+                                            <span>
+                                                {new Date(event.date).toLocaleDateString(
+                                                    "en-IN",
+                                                    {
+                                                        day: "numeric",
+                                                        month: "short",
+                                                        year: "numeric"
+                                                    }
+                                                )}
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            <Clock size={16} />
+                                            <span>{event.time}</span>
+                                        </div>
+
+                                        <div>
+                                            <MapPin size={16} />
+                                            <span>{event.venue}</span>
+                                        </div>
+
+                                        <div>
+                                            <Users size={16} />
+                                            <span>{event.capacity} seats</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="modern-event-footer">
+                                        <span className="event-status">
+                                            <span></span> Approved
+                                        </span>
+
+                                        {user?.role === "student" || !user ? (
+                                            <button
+                                                className="modern-register-btn"
+                                                onClick={() => handleRegister(event._id)}
+                                                disabled={registeringId === event._id}
+                                            >
+                                                {registeringId === event._id
+                                                    ? "Registering..."
+                                                    : user
+                                                        ? "Register Now"
+                                                        : "Login to Register"}
+                                                <ArrowRight size={16} />
+                                            </button>
+                                        ) : (
+                                            <span className="organizer-view-label">
+                                                Organizer View
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </article>
                         ))}
                     </div>
                 )}
             </section>
+
+            {/* BOTTOM BANNER */}
+            <section className="modern-bottom-banner">
+                <div>
+                    <span>YOUR NEXT EXPERIENCE STARTS HERE</span>
+                    <h2>Don't just attend college. Experience it.</h2>
+                    <p>Discover, participate and make every campus moment count.</p>
+                </div>
+                <Sparkles size={48} />
+            </section>
+
+            <footer className="modern-home-footer">
+                <span>EventSphere © 2027</span>
+                <span>Connecting people through campus experiences.</span>
+            </footer>
         </div>
     );
 };
