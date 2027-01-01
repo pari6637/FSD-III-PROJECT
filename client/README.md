@@ -1,16 +1,143 @@
-# React + Vite
+# EventSphere – College Event Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+EventSphere is a MERN stack web application designed to simplify college event management. It provides a centralized platform where students can explore and register for events, organizers can manage events and participants, and administrators can oversee event activities.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Student
+- Browse upcoming college events.
+- Search and filter events by category.
+- View detailed event information.
+- Register for events and cancel registrations.
+- View registered events.
+- Access registration QR codes.
 
-## React Compiler
+### Organizer
+- Create and manage college events.
+- Edit and delete created events.
+- View event participants.
+- Track participant attendance.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Administrator
+- View dashboard statistics.
+- View and manage users.
+- View all events.
+- Approve or reject pending events.
 
-## Expanding the ESLint configuration
+### Security
+- User authentication using JWT.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Protected API routes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- CSS
+- Axios
+- React Router
+- Lucide React
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens
+- bcryptjs
+
+## Project Structure
+
+```text
+EventSphere/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── services/
+│
+├── server/
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env
+│   └── server.js
+│
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/pari6637/FSD-III-PROJECT.git
+cd EventSphere
+```
+
+### 2. Backend Setup
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the `server` folder and configure:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## Database
+
+EventSphere uses MongoDB Atlas to store user accounts, event details, and event registrations.
+
+## Future Enhancements
+
+- Email notifications for event registrations.
+- Improved event analytics.
+- Calendar integration.
+- Online event participation.
+- Enhanced mobile responsiveness.
+
+## Deployment
+
+- Frontend: To be updated
+- Backend: To be updated
+
+## Author
+
+Developed as a Full Stack Development project using the MERN stack.
+
+**GitHub:** https://github.com/pari6637
+
+---
+
+*EventSphere – Campus. Connect. Celebrate.*
